@@ -14,12 +14,11 @@ app.use(cors({ origin: config.cors.origin, methods: ['GET', 'POST'] }));
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: false }));
 
-// ── Serve static HTML pages from the project root ────────────────────────────
-// process.cwd() = the folder where `npm run dev` is executed = project root
+// ── Serve only explicit HTML pages (avoid exposing project root files) ─────
 const PUBLIC_DIR = process.cwd();
 
-// Serve all static assets (CSS, JS, images loaded by the HTML pages)
-app.use(express.static(PUBLIC_DIR));
+// ── Serve only approved static assets from /public ───────────────────────────
+app.use('/public', express.static(path.join(PUBLIC_DIR, 'public')));
 
 // ── Explicit HTML page routes (Express 5 safe) ───────────────────────────────
 const pages: Record<string, string> = {

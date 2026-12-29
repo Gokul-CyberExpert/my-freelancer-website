@@ -249,8 +249,8 @@
                         id="project-budget" required="">
                         <option disabled="" selected="" value="">Select investment tier</option>
                         <option value="tier1">Under $100</option>
-                        <option value="tier2">$100 â€“ $300</option>
-                        <option value="tier3">$300 â€“ $500</option>
+                        <option value="tier2">$100 – $300</option>
+                        <option value="tier3">$300 – $500</option>
                         <option value="tier4">$500+</option>
                       </select>
                       <span
@@ -364,7 +364,11 @@
                 submitBtn.classList.remove('opacity-70');
                 submitBtn.innerHTML = '<span>Send Project Inquiry</span> <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>';
               }
-              alert(data.message || 'Something went wrong. Please try again.');
+              if (feedback) {
+                feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800');
+                feedback.classList.add('bg-red-50', 'text-red-800');
+                feedback.querySelector('span:last-child').textContent = data.message || 'Something went wrong. Please try again.';
+              }
             }
           } catch (err) {
             // ── Network / unexpected error ────────────────────────────────────────
@@ -373,7 +377,11 @@
               submitBtn.classList.remove('opacity-70');
               submitBtn.innerHTML = '<span>Send Project Inquiry</span> <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>';
             }
-            alert('Could not reach the server. Please try again or email directly at https://github.com/Gokul-CyberExpert.');
+            if (feedback) {
+              feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800');
+              feedback.classList.add('bg-red-50', 'text-red-800');
+              feedback.querySelector('span:last-child').textContent = 'Could not reach the server. Please try again or email directly at contact@gokul.dev.';
+            }
           }
         }
       </script>
@@ -409,7 +417,7 @@
             </path>
           </svg><span class="">Discord</span></a><a
           class="inline-flex items-center gap-1.5 font-body-sm text-body-sm text-text-secondary hover:text-text-primary transition-colors"
-          href="mailto:https://github.com/Gokul-CyberExpert"><svg class="w-4 h-4 fill-current shrink-0"
+          href="mailto:contact@gokul.dev"><svg class="w-4 h-4 fill-current shrink-0"
             viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z">

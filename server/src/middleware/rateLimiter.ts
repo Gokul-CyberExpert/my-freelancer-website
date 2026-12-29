@@ -1,12 +1,14 @@
 import { Request, Response, NextFunction } from 'express';
+import config from '../config';
 
 // ── Simple in-memory rate limiter ────────────────────────────────────────────
+// Note: On serverless (Vercel), in-memory state is per-instance; use Redis/Upstash for distributed limiting.
 // Maps IP → { count, resetAt }
 interface RateRecord { count: number; resetAt: number; }
 const store = new Map<string, RateRecord>();
 
-const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-const MAX_HITS   = 10;             // max submissions per window per IP
+const WINDOW_MS = config.rateLimit.windowMs;
+const MAX_HITS  = config.rateLimit.max;
 
 export function rateLimiter(req: Request, res: Response, next: NextFunction): void {
   const ip  = req.ip ?? req.socket.remoteAddress ?? 'unknown';

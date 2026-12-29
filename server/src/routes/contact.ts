@@ -8,10 +8,14 @@ const router = Router();
 const VALID_PROJECT_TYPES = ['website', 'mobile', 'product', 'consultation'];
 const VALID_BUDGETS       = ['tier1', 'tier2', 'tier3', 'tier4'];
 
-// ── Sanitise a string: trim and strip HTML tags ───────────────────────────────
-function sanitise(str: unknown): string {
+// ── Sanitise a string: trim, strip HTML tags, and optionally strip newlines ──
+function sanitise(str: unknown, singleLine = false): string {
   if (typeof str !== 'string') return '';
-  return str.trim().replace(/<[^>]*>/g, '');
+  let cleaned = str.trim().replace(/<[^>]*>/g, '');
+  if (singleLine) {
+    cleaned = cleaned.replace(/[\r\n]+/g, ' ');
+  }
+  return cleaned;
 }
 
 // ── Email format check ───────────────────────────────────────────────────────
@@ -25,8 +29,8 @@ router.post(
   rateLimiter,
   async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const name        = sanitise(req.body?.name);
-      const email       = sanitise(req.body?.email);
+      const name        = sanitise(req.body?.name, true);
+      const email       = sanitise(req.body?.email, true);
       const projectType = sanitise(req.body?.projectType);
       const budget      = sanitise(req.body?.budget);
       const message     = sanitise(req.body?.message);

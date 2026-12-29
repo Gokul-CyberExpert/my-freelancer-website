@@ -15,7 +15,7 @@ export function errorHandler(
   if (err.message.toLowerCase().includes('auth') || err.message.toLowerCase().includes('smtp')) {
     res.status(503).json({
       success: false,
-      message: 'Email service is currently unavailable. Please try again later or reach out directly at https://github.com/Gokul-CyberExpert.',
+      message: 'Email service is currently unavailable. Please try again later or reach out directly at contact@gokul.dev.',
     });
     return;
   }

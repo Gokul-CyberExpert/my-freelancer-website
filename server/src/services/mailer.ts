@@ -43,9 +43,21 @@ function formatProjectType(type: string): string {
   return map[type] ?? type;
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // ── Send contact inquiry email ───────────────────────────────────────────────
 export async function sendContactEmail(payload: ContactPayload): Promise<void> {
   const { name, email, projectType, budget, message } = payload;
+  const safeName    = escapeHtml(name);
+  const safeEmail   = escapeHtml(email);
+  const safeMessage = escapeHtml(message);
 
   // ── Email TO Gokul (notification) ──────────────────────────────────────────
   await transporter.sendMail({
@@ -80,11 +92,11 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
 
           <div class="row">
             <div class="label">Name</div>
-            <div class="value">${name}</div>
+            <div class="value">${safeName}</div>
           </div>
           <div class="row">
             <div class="label">Email</div>
-            <div class="value"><a href="mailto:${email}">${email}</a></div>
+            <div class="value"><a href="mailto:${safeEmail}">${safeEmail}</a></div>
           </div>
           <div class="row">
             <div class="label">Project Type</div>
@@ -96,7 +108,7 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
           </div>
           <div class="row">
             <div class="label">Message</div>
-            <div class="msg">${message}</div>
+            <div class="msg">${safeMessage}</div>
           </div>
 
           <div class="footer">© 2026 Gokul N Portfolio — gokuln.dev</div>
@@ -132,7 +144,7 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
       </head>
       <body>
         <div class="card">
-          <h2>Hey ${name}, I received your inquiry! 👋</h2>
+          <h2>Hey ${safeName}, I received your inquiry! 👋</h2>
           <p>
             Thank you for reaching out. I've received your project brief and will review it carefully.
             You can expect a reply from me within <strong>24 hours</strong>.
@@ -144,7 +156,7 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
           </div>
           <p style="margin-top:16px;">
             In the meantime, feel free to check out my work or reach me directly at
-            <a href="mailto:https://github.com/Gokul-CyberExpert">https://github.com/Gokul-CyberExpert</a>.
+            <a href="mailto:contact@gokul.dev">contact@gokul.dev</a>.
           </p>
           <a class="cta" href="https://gokuln.dev/projects">View My Projects →</a>
           <div class="footer">© 2026 Gokul N — Freelance Web & Mobile Developer</div>

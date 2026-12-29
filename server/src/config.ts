@@ -6,7 +6,7 @@ const config = {
   port: parseInt(process.env.PORT || '5000', 10),
 
   cors: {
-    origin: process.env.CORS_ORIGIN || '*',
+    origin: process.env.CORS_ORIGIN || (process.env.NODE_ENV === 'production' ? 'https://gokuln.dev' : 'http://localhost:5000'),
   },
 
   email: {
